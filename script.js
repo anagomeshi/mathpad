@@ -391,7 +391,7 @@ document.querySelector('.greekification').addEventListener('pointerdown', functi
     if(isGreek){
         isGreek = false;
 
-        document.querySelector('.greekification').classList.remove('active');
+        document.querySelector('.greekification').textContent = "αβγ";
 
         if(isCapslockActive){
             document.querySelectorAll('.alphabet').forEach(function(btn){
@@ -409,7 +409,7 @@ document.querySelector('.greekification').addEventListener('pointerdown', functi
     else{
         isGreek = true;
 
-        document.querySelector('.greekification').classList.add('active');
+        document.querySelector('.greekification').textContent = "abc";
 
         if(isCapslockActive){
             document.querySelectorAll('.alphabet').forEach(function(btn){
