@@ -357,6 +357,14 @@ input,textarea {
     display: block;
 }
 
+.keyboard-button.alphabet, .keyboard-button.greek-small, .keyboard-button.greek-capital{
+    display: none !important;
+}
+
+.keyboard-button.alphabet.active, .keyboard-button.greek-small.active, .keyboard-button.greek-capital.active{
+    display: flex !important;
+}
+
 .keyboard-margin{
     width: 8px;
 }
