@@ -3,35 +3,6 @@ const MQ = MathQuill.getInterface(2);
 let isCapslockActive = false;
 let isGreek = false;
 
-const greekMap = {
-    'a': 'α',
-    'b': 'β',
-    'c': 'ψ',
-    'd': 'δ',
-    'e': 'ε',
-    'f': 'φ',
-    'g': 'γ',
-    'h': 'η',
-    'i': 'ι',
-    'j': 'ξ',
-    'k': 'κ',
-    'l': 'λ',
-    'm': 'μ',
-    'n': 'ν',
-    'o': 'ο',
-    'p': 'π',
-    'q': 'ϕ',
-    'r': 'ρ',
-    's': 'σ',
-    't': 'τ',
-    'u': 'θ',
-    'v': 'ω',
-    'w': 'ς',
-    'x': 'χ',
-    'y': 'υ',
-    'z': 'ζ',
-};
-
 // DOMのロードが完了したら、htmlにべた書きされてる行に対して初期化処理を行う
 document.addEventListener('DOMContentLoaded', function(){
     document.querySelectorAll('.editable-field').forEach(function(editorElement) {
@@ -356,14 +327,30 @@ document.querySelector('.capslock').addEventListener('pointerdown', function(e){
 
         if(isGreek){
             document.querySelectorAll('.alphabet').forEach(function(btn){
-                btn.dataset.value = greekMap[btn.dataset.origin];
-                btn.textContent = btn.dataset.value;
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.greek-small').forEach(function(btn){
+                btn.classList.add('active');
+            });
+
+            document.querySelectorAll('.greek-capital').forEach(function(btn){
+                btn.classList.remove('active');
             });
         }
         else{
             document.querySelectorAll('.alphabet').forEach(function(btn){
-                btn.dataset.value = btn.dataset.origin;
+                btn.classList.add('active');
+                btn.dataset.value = btn.dataset.value.toLowerCase();
                 btn.textContent = btn.dataset.value;
+            });
+
+            document.querySelectorAll('.greek-small').forEach(function(btn){
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.greek-capital').forEach(function(btn){
+                btn.classList.remove('active');
             });
         }
     }
@@ -374,17 +361,35 @@ document.querySelector('.capslock').addEventListener('pointerdown', function(e){
 
         if(isGreek){
             document.querySelectorAll('.alphabet').forEach(function(btn){
-                btn.dataset.value = greekMap[btn.dataset.origin].toUpperCase();
-                btn.textContent = btn.dataset.value;
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.greek-small').forEach(function(btn){
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.greek-capital').forEach(function(btn){
+                btn.classList.add('active');
             });
         }
         else{
             document.querySelectorAll('.alphabet').forEach(function(btn){
-                btn.dataset.value = btn.dataset.origin.toUpperCase();
+                btn.classList.add('active');
+                btn.dataset.value = btn.dataset.value.toUpperCase();
                 btn.textContent = btn.dataset.value;
+            });
+
+            document.querySelectorAll('.greek-small').forEach(function(btn){
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.greek-capital').forEach(function(btn){
+                btn.classList.remove('active');
             });
         }
     }
+
+    initializeKeyboardButton();
 });
 
 document.querySelector('.greekification').addEventListener('pointerdown', function(e){
@@ -395,14 +400,32 @@ document.querySelector('.greekification').addEventListener('pointerdown', functi
 
         if(isCapslockActive){
             document.querySelectorAll('.alphabet').forEach(function(btn){
-                btn.dataset.value = btn.dataset.origin.toUpperCase();
+                btn.classList.add('active');
+                btn.dataset.value = btn.dataset.value.toUpperCase();
                 btn.textContent = btn.dataset.value;
+            });
+
+            document.querySelectorAll('.greek-small').forEach(function(btn){
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.greek-capital').forEach(function(btn){
+                btn.classList.remove('active');
             });
         }
         else{
             document.querySelectorAll('.alphabet').forEach(function(btn){
-                btn.dataset.value = btn.dataset.origin;
+                btn.classList.add('active');
+                btn.dataset.value = btn.dataset.value.toLowerCase();
                 btn.textContent = btn.dataset.value;
+            });
+
+            document.querySelectorAll('.greek-small').forEach(function(btn){
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.greek-capital').forEach(function(btn){
+                btn.classList.remove('active');
             });
         }
     }
@@ -413,15 +436,31 @@ document.querySelector('.greekification').addEventListener('pointerdown', functi
 
         if(isCapslockActive){
             document.querySelectorAll('.alphabet').forEach(function(btn){
-                btn.dataset.value = greekMap[btn.dataset.origin].toUpperCase();
-                btn.textContent = btn.dataset.value;
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.greek-small').forEach(function(btn){
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.greek-capital').forEach(function(btn){
+                btn.classList.add('active');
             });
         }
         else{
             document.querySelectorAll('.alphabet').forEach(function(btn){
-                btn.dataset.value = greekMap[btn.dataset.origin];
-                btn.textContent = btn.dataset.value;
+                btn.classList.remove('active');
+            });
+
+            document.querySelectorAll('.greek-small').forEach(function(btn){
+                btn.classList.add('active');
+            });
+
+            document.querySelectorAll('.greek-capital').forEach(function(btn){
+                btn.classList.remove('active');
             });
         }
     }
+
+    initializeKeyboardButton();
 });
