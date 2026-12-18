@@ -100,7 +100,48 @@ function setupMathField(element){
     }
 }
 
-// 各コピーボタンに対して対象となるeditable-fieldを紐づけする
+
+// 各削除・コピーボタンに対して対象となるeditable-fieldを紐づけする
+function setupDeleteButton(lineEditor){
+    const deleteButton = lineEditor.querySelector('.delete-button');
+    const editorElement = lineEditor.querySelector('.editable-field');
+
+    if(!deleteButton || !editorElement) return;
+
+    deleteButton.addEventListener('click', function(){
+        const prevLineEditor = lineEditor.previousElementSibling;
+        const nextLineEditor = lineEditor.nextElementSibling;
+
+        if(prevLineEditor){
+            const prevField = prevLineEditor.querySelector('.editable-field');
+            if(prevField && prevField.mathFieldInstance){
+                prevField.mathFieldInstance.focus();
+                prevField.mathFieldInstance.moveToDirEnd(MQ.R);
+            }
+
+            lineEditor.remove();
+        }
+
+        else if(nextLineEditor){
+            const nextField = nextLineEditor.querySelector('.editable-field');
+            if(nextField && nextField.mathFieldInstance){
+                nextField.mathFieldInstance.focus();
+                nextField.mathFieldInstance.moveToDirEnd(MQ.R);
+            }
+
+            lineEditor.remove();
+        }
+
+        else{
+            const targetField = editorElement.mathFieldInstance;
+
+            targetField.latex('');
+            targetField.focus();
+            targetField.moveToDirEnd(MQ.R);
+        }
+    });
+}
+
 function setupCopyButton(lineEditor){
     const copyButton = lineEditor.querySelector('.copy-button');
     const editorElement = lineEditor.querySelector('.editable-field');
@@ -113,28 +154,6 @@ function setupCopyButton(lineEditor){
             const latexText = targetField.latex();
 
             navigator.clipboard.writeText(latexText);
-        }
-    });
-}
-
-function setupDeleteButton(lineEditor){
-    const deleteButton = lineEditor.querySelector('.delete-button');
-    const editorElement = lineEditor.querySelector('.editable-field');
-
-    if(!deleteButton || !editorElement) return;
-
-    deleteButton.addEventListener('click', function(){
-        const prevLineEditor = lineEditor.previousElementSibling;
-
-        const nextLineEditor = lineEditor.nextElementSibling;
-
-        if(prevLineEditor|| nextLineEditor) lineEditor.remove();
-        else{
-            const targetField = editorElement.mathFieldInstance;
-
-            targetField.latex('');
-            targetField.focus();
-            targetField.moveToDirEnd(MQ.R);
         }
     });
 }
