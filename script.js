@@ -150,20 +150,25 @@ function createNewLineAndFocus(currentField){
     const newEditableField = document.createElement('div');
     newEditableField.className = 'editable-field';
 
+    const newDeleteButtonImg = document.createElement('img');
+    newDeleteButtonImg.src ='./imgs/delete.svg';
+    newDeleteButtonImg.alt = '数式を削除';
+    newDeleteButtonImg.draggable = false;
+
     const newCopyButtonImg = document.createElement('img');
     newCopyButtonImg.src ='./imgs/copy.svg';
     newCopyButtonImg.alt = '数式をコピー';
     newCopyButtonImg.draggable = false;
+    
+    const newDeleteButton = document.createElement('button');
+    newDeleteButton.className = 'delete-button';
+    newDeleteButton.title = '数式を削除';
 
     const newCopyButton = document.createElement('button');
     newCopyButton.className = 'copy-button';
     newCopyButton.title = '数式をコピー';
 
-    const newDeleteButton = document.createElement('button');
-    newDeleteButton.className = 'delete-button';
-    newDeleteButton.title = '数式を削除';
-    newDeleteButton.textContent = '☓';
-
+    newDeleteButton.appendChild(newDeleteButtonImg);
     newCopyButton.appendChild(newCopyButtonImg);
     newLineEditor.appendChild(newLineNumber);
     newLineEditor.appendChild(newEditableField);
