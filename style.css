@@ -172,6 +172,37 @@ input,textarea {
     overflow: hidden !important;
 }
 
+.delete-button{
+    position: absolute;
+    right: 2.5rem;
+    top: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    width: 2rem;
+    height: 2rem;
+    margin: 0;
+    padding: 0;
+    background-color: #ffffff;
+    border: none;
+    border-radius: .25rem;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    z-index: 2;
+}
+
+.delete-button:hover{
+    background-color: #e9eaeb;
+}
+
+.delete-button img{
+    width: 1.5rem;
+    height: 1.5rem;
+    -webkit-touch-callout: none;
+}
+
 .copy-button{
     position: absolute;
     right: 0;
@@ -190,6 +221,7 @@ input,textarea {
     cursor: pointer;
     -webkit-user-select: none;
     user-select: none;
+    z-index: 2;
 }
 
 .copy-button:hover{
