@@ -173,6 +173,8 @@ function initializeKeyboardButton(){
 
     showedKeyboardPanel.querySelectorAll('.keyboard-button').forEach(function(btn){
         if(!btn.classList.contains('initialized')){
+            if(showedKeyboardPanel.dataset.panel == 'abc' && !btn.classList.contains('system') &&  !btn.classList.contains('active')) return;
+
             if(btn.classList.contains('font-input')){
                 const text = btn.getAttribute('data-value');
 
