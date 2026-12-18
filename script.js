@@ -7,6 +7,7 @@ let isGreek = false;
 document.addEventListener('DOMContentLoaded', function(){
     document.querySelectorAll('.editable-field').forEach(function(editorElement) {
         setupMathField(editorElement);
+        setupDeleteButton(editorElement.closest('.line-editor'));
         setupCopyButton(editorElement.closest('.line-editor'));
 
         editorElement.mathFieldInstance.focus();
@@ -116,6 +117,28 @@ function setupCopyButton(lineEditor){
     });
 }
 
+function setupDeleteButton(lineEditor){
+    const deleteButton = lineEditor.querySelector('.delete-button');
+    const editorElement = lineEditor.querySelector('.editable-field');
+
+    if(!deleteButton || !editorElement) return;
+
+    deleteButton.addEventListener('click', function(){
+        const prevLineEditor = lineEditor.previousElementSibling;
+
+        const nextLineEditor = lineEditor.nextElementSibling;
+
+        if(prevLineEditor|| nextLineEditor) lineEditor.remove();
+        else{
+            const targetField = editorElement.mathFieldInstance;
+
+            targetField.latex('');
+            targetField.focus();
+            targetField.moveToDirEnd(MQ.R);
+        }
+    });
+}
+
 // 現在の行の下へ新行を作成
 function createNewLineAndFocus(currentField){
     const newLineEditor = document.createElement('div');
@@ -136,14 +159,21 @@ function createNewLineAndFocus(currentField){
     newCopyButton.className = 'copy-button';
     newCopyButton.title = '数式をコピー';
 
+    const newDeleteButton = document.createElement('button');
+    newDeleteButton.className = 'delete-button';
+    newDeleteButton.title = '数式を削除';
+    newDeleteButton.textContent = '☓';
+
     newCopyButton.appendChild(newCopyButtonImg);
     newLineEditor.appendChild(newLineNumber);
     newLineEditor.appendChild(newEditableField);
+    newLineEditor.appendChild(newDeleteButton)
     newLineEditor.appendChild(newCopyButton);
 
     const currentLineEditor = currentField.el().closest('.line-editor');
     currentLineEditor.parentNode.insertBefore(newLineEditor, currentLineEditor.nextSibling);
 
+    setupDeleteButton(newLineEditor);
     setupCopyButton(newLineEditor);
     setupMathField(newEditableField);
 
